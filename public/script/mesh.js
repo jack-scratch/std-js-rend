@@ -61,19 +61,19 @@ class Mesh {
 
 		gl.useProgram(this.prog);
 
-		this.uniWorld = gl.getUniformLocation(this.prog, 'world');
+		this.uniModel = gl.getUniformLocation(this.prog, 'world');
 		this.uniView = gl.getUniformLocation(this.prog, 'view');
 		this.uniProj = gl.getUniformLocation(this.prog, 'proj');
 
-		this.world = new Float32Array(16);
+		this.model = new Float32Array(16);
 		this.view = new Float32Array(16);
 		this.proj = new Float32Array(16);
 
-		mat4.identity(this.world);
+		mat4.identity(this.model);
 		mat4.lookAt(this.view, [-10, 10, -10], [0, 0, 0], [0, 1, 0]);
 		mat4.perspective(this.proj, glMatrix.toRadian(45), canvas.clientWidth / canvas.clientHeight, 0.1, 1000.0);
 
-		gl.uniformMatrix4fv(this.uniWorld, gl.FALSE, this.world);
+		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 		gl.uniformMatrix4fv(this.uniView, gl.FALSE, this.view);
 		gl.uniformMatrix4fv(this.uniProj, gl.FALSE, this.proj);
 	}
@@ -81,7 +81,7 @@ class Mesh {
 	draw() {
 		gl.useProgram(this.prog);
 
-		gl.uniformMatrix4fv(this.uniWorld, gl.FALSE, this.world);
+		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 
 		gl.drawElements(gl.TRIANGLES, this.idc.length, gl.UNSIGNED_SHORT, 0);
 	}
