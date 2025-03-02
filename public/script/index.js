@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", async function() {
 		alert('Your browser does not support WebGL');
 	}
 
-	gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 	gl.enable(gl.DEPTH_TEST);
 	gl.enable(gl.CULL_FACE);
 	gl.frontFace(gl.CCW);
@@ -98,6 +97,8 @@ document.addEventListener("DOMContentLoaded", async function() {
 	];
 
 	let draw = () => {
+		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
 		requestAnimationFrame(draw);
 	};
 	requestAnimationFrame(draw);
