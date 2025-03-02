@@ -97,11 +97,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	let obj = new Mesh(vtc, idc);
-
 	let draw = () => {
-		obj.draw();
-
 		requestAnimationFrame(draw);
 	};
 	requestAnimationFrame(draw);
