@@ -17,6 +17,8 @@ document.addEventListener("DOMContentLoaded", async function() {
 	gl.frontFace(gl.CCW);
 	gl.cullFace(gl.BACK);
 
+	let scn = [];
+
 	const vtc = [
 		-1.0, 1.0, -1.0,
 		-1.0, 1.0, 1.0,
@@ -69,7 +71,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	let cube = new Mesh(vtc, idc, "obj", "y", [0.0, 1.0, 0.0]);
+	scn.push(new Mesh(vtc, idc, "obj", "y", [0.0, 1.0, 0.0]));
 
 	const vtcRug = [
 		-1.0, 0.0, -5.0,
@@ -83,7 +85,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		2, 1, 3
 	];
 
-	let rug = new Mesh(vtcRug, idcRug, "obj", "stripe");
+	scn.push(new Mesh(vtcRug, idcRug, "obj", "stripe"));
 
 	const vtcWall = [
 		1.0, 0.0, -5.0,
@@ -97,14 +99,14 @@ document.addEventListener("DOMContentLoaded", async function() {
 		2, 1, 3
 	];
 
-	let wall = new Mesh(vtcWall, idcWall, "obj", "y");
+	scn.push(new Mesh(vtcWall, idcWall, "obj", "y"));
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-		cube.draw();
-		rug.draw();
-		wall.draw();
+		for (let obj of scn) {
+			obj.draw();
+		}
 
 		requestAnimationFrame(draw);
 	};
