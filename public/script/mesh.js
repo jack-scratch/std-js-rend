@@ -6,7 +6,7 @@ class Mesh {
 
 	prog;
 
-	constructor(vtc, idc, nameVtx, nameFrag) {
+	constructor(vtc, idc, nameVtx, nameFrag, loc = [0.0, 0.0, 0.0], rot = [0.0, 0.0, 0.0]) {
 		this._noIdc = idc.length;
 
 		this._vao = gl.createVertexArray();
@@ -39,6 +39,16 @@ class Mesh {
 		this.proj = new Float32Array(16);
 
 		mat4.identity(this.model);
+
+		mat4.translate(this.model, this.model, loc)
+		
+		for (let i = 0; i < 3; i++) {
+			let vec = [0, 0, 0];
+			vec[i] = 1;
+
+			mat4.rotate(this.model, this.model, rot[i], vec);
+		}
+
 		mat4.lookAt(this.view, [-10, 10, -10], [0, 0, 0], [0, 1, 0]);
 		mat4.perspective(this.proj, glMatrix.toRadian(45), canvas.clientWidth / canvas.clientHeight, 0.1, 1000.0);
 
