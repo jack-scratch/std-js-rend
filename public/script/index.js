@@ -1,30 +1,3 @@
-const shadVtxText = [
-'precision mediump float;',
-'',
-'varying vec3 _pos;',
-'attribute vec3 pos;',
-'',
-'uniform mat4 world;',
-'uniform mat4 view;',
-'uniform mat4 proj;',
-'',
-'void main()',
-'{',
-'  _pos = pos;',
-'  gl_Position = proj * view * world * vec4(pos, 1.0);',
-'}'
-].join('\n');
-
-const shadFragText = [
-'precision mediump float;',
-'varying vec3 _pos;',
-'',
-'void main()',
-'{',
-'  gl_FragColor = vec4(vec3(0.0, 0.0, _pos.y), 1.0);',
-'}'
-].join('\n');
-
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
 
@@ -96,8 +69,12 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
+	let obj = new Mesh(vtc, idc);
+
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+		obj.draw();
 
 		requestAnimationFrame(draw);
 	};
