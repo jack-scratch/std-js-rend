@@ -30,7 +30,7 @@ class Mesh {
 
 		gl.useProgram(this.prog.id);
 
-		this.uniModel = gl.getUniformLocation(this.prog.id, 'world');
+		this.uniModel = gl.getUniformLocation(this.prog.id, 'model');
 		this.uniView = gl.getUniformLocation(this.prog.id, 'view');
 		this.uniProj = gl.getUniformLocation(this.prog.id, 'proj');
 
