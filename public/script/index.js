@@ -3,7 +3,6 @@ const shadVtxText = [
 '',
 'varying vec3 _pos;',
 'attribute vec3 pos;',
-'attribute vec3 col;',
 '',
 'uniform mat4 world;',
 'uniform mat4 view;',
