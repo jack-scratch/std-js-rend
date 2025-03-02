@@ -100,18 +100,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let obj = new Mesh(vtc, idc);
 
-	let xRotationMatrix = new Float32Array(16);
-	let yRotationMatrix = new Float32Array(16);
-
-	let identityMatrix = new Float32Array(16);
-	mat4.identity(identityMatrix);
-	let angle = 0;
 	let loop = function () {
-		angle = performance.now() / 1000 / 6 * 2 * Math.PI;
-		mat4.rotate(yRotationMatrix, identityMatrix, angle, [0, 1, 0]);
-		mat4.rotate(xRotationMatrix, identityMatrix, angle / 4, [1, 0, 0]);
-		mat4.mul(obj.world, yRotationMatrix, xRotationMatrix);
-
 		obj.draw();
 
 		requestAnimationFrame(loop);
