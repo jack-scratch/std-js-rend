@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, 0.0, 5.0
 	];
 
-	scn.push(new Mesh(vtcRug, idcPlane, "obj", "stripe"));
+	scn.push(new Obj(vtcRug, idcPlane, "obj", "stripe"));
 
 	const vtcWall = [
 		1.0, 0.0, -5.0,
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, 5.0, 5.0
 	];
 
-	scn.push(new Mesh(vtcWall, idcPlane, "obj", "y"));
+	scn.push(new Obj(vtcWall, idcPlane, "obj", "y"));
 
 	const scale = 4;
 	const vtcTv = [
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		0.0, 7.2 / scale, 10.8 / scale
 	];
 
-	let tv = new Mesh(vtcTv, idcPlane, "obj", "pulse", [0.2, 2, -2]);
+	let tv = new Obj(vtcTv, idcPlane, "obj", "pulse", [0.2, 2, -2]);
 
 	gl.useProgram(tv.prog.id);
 
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		shelfDepth, -0.1, -1.0
 	];
 
-	let shelf = new Mesh(vtcShelf, idcCube, "obj", "pulse", [1.0 - shelfDepth, 3.0, 2.0]);
+	let shelf = new Obj(vtcShelf, idcCube, "obj", "pulse", [1.0 - shelfDepth, 3.0, 2.0]);
 
 	scn.push(shelf);
 
