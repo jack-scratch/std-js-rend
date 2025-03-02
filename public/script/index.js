@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	let obj = new Mesh(vtc, idc);
+	let obj = new Mesh(vtc, idc, "obj", "y");
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
