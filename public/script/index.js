@@ -71,10 +71,25 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let cube = new Mesh(vtc, idc, "obj", "y");
 
+	const vtcRug = [
+		-1.0, 0.0, -5.0,
+		-1.0, 0.0, 5.0,
+		1.0, 0.0, -5.0,
+		1.0, 0.0, 5.0
+	];
+
+	const idcRug = [
+		0, 1, 2,
+		2, 1, 3
+	];
+
+	let rug = new Mesh(vtcRug, idcRug, "obj", "radial");
+
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
 		cube.draw();
+		rug.draw();
 
 		requestAnimationFrame(draw);
 	};
