@@ -55,12 +55,9 @@ class Mesh {
 
 		let attrLoc = gl.getAttribLocation(this.prog, 'pos');
 
-		let colorAttribLocation = gl.getAttribLocation(this.prog, 'col');
 		gl.vertexAttribPointer(attrLoc, 3, gl.FLOAT, gl.FALSE, 3 * Float32Array.BYTES_PER_ELEMENT, 0);
-		gl.vertexAttribPointer(colorAttribLocation, 3, gl.FLOAT, gl.FALSE, 6 * Float32Array.BYTES_PER_ELEMENT, 3 * Float32Array.BYTES_PER_ELEMENT);
 
 		gl.enableVertexAttribArray(attrLoc);
-		gl.enableVertexAttribArray(colorAttribLocation);
 
 		gl.useProgram(this.prog);
 
