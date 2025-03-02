@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
 
-	window.gl = canvas.getContext('webgl');
+	window.gl = canvas.getContext('webgl2');
 
 	if (!gl) {
 		console.log('WebGL not supported, falling back on experimental-webgl');
