@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let scn = [];
 
-	const vtc = [
+	const vtcCube = [
 		-1.0, 1.0, -1.0,
 		-1.0, 1.0, 1.0,
 		1.0, 1.0, 1.0,
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, -1.0, -1.0
 	];
 
-	const idc = [
+	const idcCube = [
 		0, 1, 2,
 		0, 2, 3,
 
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	scn.push(new Mesh(vtc, idc, "obj", "y", [0.0, 1.0, 0.0]));
+	scn.push(new Mesh(vtcCube, idcCube, "obj", "y", [0.0, 1.0, 0.0]));
 
 	const vtcRug = [
 		-1.0, 0.0, -5.0,
