@@ -45,6 +45,8 @@ class Mesh {
 		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 		gl.uniformMatrix4fv(this.uniView, gl.FALSE, this.view);
 		gl.uniformMatrix4fv(this.uniProj, gl.FALSE, this.proj);
+
+		gl.useProgram(null);
 	}
 
 	draw() {
