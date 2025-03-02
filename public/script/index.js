@@ -99,10 +99,10 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let obj = new Mesh(vtc, idc);
 
-	let loop = function () {
+	let draw = function () {
 		obj.draw();
 
-		requestAnimationFrame(loop);
+		requestAnimationFrame(draw);
 	};
-	requestAnimationFrame(loop);
+	requestAnimationFrame(draw);
 });
