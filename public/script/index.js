@@ -2,16 +2,17 @@ const shadVtxText = [
 'precision mediump float;',
 '',
 'varying vec3 _pos;',
-'attribute vec3 vertPosition;',
-'attribute vec3 vertColor;',
-'uniform mat4 mWorld;',
-'uniform mat4 mView;',
-'uniform mat4 mProj;',
+'attribute vec3 pos;',
+'attribute vec3 col;',
+'',
+'uniform mat4 world;',
+'uniform mat4 view;',
+'uniform mat4 proj;',
 '',
 'void main()',
 '{',
-'  _pos = vertPosition;',
-'  gl_Position = mProj * mView * mWorld * vec4(vertPosition, 1.0);',
+'  _pos = pos;',
+'  gl_Position = proj * view * world * vec4(pos, 1.0);',
 '}'
 ].join('\n');
 
@@ -140,8 +141,8 @@ document.addEventListener("DOMContentLoaded", async function() {
 	gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
 	gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idc), gl.STATIC_DRAW);
 
-	let attrLoc = gl.getAttribLocation(prog, 'vertPosition');
-	let colorAttribLocation = gl.getAttribLocation(prog, 'vertColor');
+	let attrLoc = gl.getAttribLocation(prog, 'pos');
+	let colorAttribLocation = gl.getAttribLocation(prog, 'col');
 	gl.vertexAttribPointer(attrLoc, 3, gl.FLOAT, gl.FALSE, 6 * Float32Array.BYTES_PER_ELEMENT, 0);
 	gl.vertexAttribPointer(colorAttribLocation, 3, gl.FLOAT, gl.FALSE, 6 * Float32Array.BYTES_PER_ELEMENT, 3 * Float32Array.BYTES_PER_ELEMENT);
 
@@ -150,9 +151,9 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	gl.useProgram(prog);
 
-	let uniWorld = gl.getUniformLocation(prog, 'mWorld');
-	let uniView = gl.getUniformLocation(prog, 'mView');
-	let uniProj = gl.getUniformLocation(prog, 'mProj');
+	let uniWorld = gl.getUniformLocation(prog, 'world');
+	let uniView = gl.getUniformLocation(prog, 'view');
+	let uniProj = gl.getUniformLocation(prog, 'proj');
 
 	let world = new Float32Array(16);
 	let view = new Float32Array(16);
