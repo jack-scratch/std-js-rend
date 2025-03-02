@@ -69,12 +69,12 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	let mesh = new Mesh(vtc, idc, "obj", "y");
+	let cube = new Mesh(vtc, idc, "obj", "y");
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-		mesh.draw();
+		cube.draw();
 
 		requestAnimationFrame(draw);
 	};
