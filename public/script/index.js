@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		22, 20, 23
 	];
 
-	let cube = new Mesh(vtc, idc, "obj", "y");
+	let cube = new Mesh(vtc, idc, "obj", "y", [0.0, 1.0, 0.0]);
 
 	const vtcRug = [
 		-1.0, 0.0, -5.0,
