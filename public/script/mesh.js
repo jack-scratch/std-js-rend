@@ -9,6 +9,9 @@ class Mesh {
 	constructor(vtc, idc, nameVtx, nameFrag) {
 		this._noIdc = idc.length;
 
+		this._vao = gl.createVertexArray();
+		gl.bindVertexArray(this._vao);
+
 		this._vbo = gl.createBuffer();
 		gl.bindBuffer(gl.ARRAY_BUFFER, this._vbo);
 		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vtc), gl.STATIC_DRAW);
@@ -45,6 +48,7 @@ class Mesh {
 	}
 
 	draw() {
+		gl.bindVertexArray(this._vao);
 		gl.useProgram(this.prog.id);
 
 		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
@@ -52,5 +56,6 @@ class Mesh {
 		gl.drawElements(gl.TRIANGLES, this._noIdc, gl.UNSIGNED_SHORT, 0);
 
 		gl.useProgram(null);
+		gl.bindVertexArray(null);
 	}
 }
