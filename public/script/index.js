@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		2, 1, 3
 	];
 
-	let rug = new Mesh(vtcRug, idcRug, "obj", "radial");
+	let rug = new Mesh(vtcRug, idcRug, "obj", "stripe");
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
