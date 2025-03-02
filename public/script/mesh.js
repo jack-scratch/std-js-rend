@@ -70,7 +70,7 @@ class Mesh {
 		this.proj = new Float32Array(16);
 
 		mat4.identity(this.world);
-		mat4.lookAt(this.view, [0, 0, -8], [0, 0, 0], [0, 1, 0]);
+		mat4.lookAt(this.view, [-10, 10, -10], [0, 0, 0], [0, 1, 0]);
 		mat4.perspective(this.proj, glMatrix.toRadian(45), canvas.clientWidth / canvas.clientHeight, 0.1, 1000.0);
 
 		gl.uniformMatrix4fv(this.uniWorld, gl.FALSE, this.world);
