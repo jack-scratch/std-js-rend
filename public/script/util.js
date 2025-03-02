@@ -1,4 +1,8 @@
 class Fs {
+	static resPath = "/public/res";
+	static objPath = this.resPath + "/obj";
+	static texPath = this.resPath + "/tex";
+
 	static rd(fName) {
 		let req = new XMLHttpRequest();
 		req.open("GET", fName, false);
