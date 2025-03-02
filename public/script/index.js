@@ -96,14 +96,41 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	scn.push(new Mesh(vtcWall, idcPlane, "obj", "y"));
 
+	const scale = 4;
+	const vtcTv = [
+		0.0, 0.0 / scale, -10.8 / scale,
+		0.0, 0.0 / scale, 10.8 / scale,
+		0.0, 7.2 / scale, -10.8 / scale,
+		0.0, 7.2 / scale, 10.8 / scale
+	];
+
+	let tv = new Mesh(vtcTv, idcPlane, "obj", "pulse", [0.2, 2, -2]);
+
+	gl.useProgram(tv.prog.id);
+
+	let uniT = gl.getUniformLocation(tv.prog.id, 't');
+
+	gl.useProgram(null);
+
+	scn.push(tv);
+
+	let t = 0;
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+		gl.useProgram(tv.prog.id);
+
+		gl.uniform1f(uniT, t);
+
+		gl.useProgram(null);
 
 		for (let obj of scn) {
 			obj.draw();
 		}
 
 		requestAnimationFrame(draw);
+
+		t++;
 	};
 	requestAnimationFrame(draw);
 });
