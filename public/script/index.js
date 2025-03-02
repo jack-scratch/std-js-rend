@@ -1,3 +1,8 @@
+const idcPlane = [
+	0, 1, 2,
+	2, 1, 3
+];
+
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
 
@@ -80,12 +85,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, 0.0, 5.0
 	];
 
-	const idcRug = [
-		0, 1, 2,
-		2, 1, 3
-	];
-
-	scn.push(new Mesh(vtcRug, idcRug, "obj", "stripe"));
+	scn.push(new Mesh(vtcRug, idcPlane, "obj", "stripe"));
 
 	const vtcWall = [
 		1.0, 0.0, -5.0,
@@ -94,12 +94,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, 5.0, 5.0
 	];
 
-	const idcWall = [
-		0, 1, 2,
-		2, 1, 3
-	];
-
-	scn.push(new Mesh(vtcWall, idcWall, "obj", "y"));
+	scn.push(new Mesh(vtcWall, idcPlane, "obj", "y"));
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
