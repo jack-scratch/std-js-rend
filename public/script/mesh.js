@@ -50,5 +50,7 @@ class Mesh {
 		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 
 		gl.drawElements(gl.TRIANGLES, this._noIdc, gl.UNSIGNED_SHORT, 0);
+
+		gl.useProgram(null);
 	}
 }
