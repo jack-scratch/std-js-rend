@@ -72,11 +72,11 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let tv = new Obj(vtcTv, idcPlane, "obj", "pulse", [0.2, 2, -2]);
 
-	gl.useProgram(tv.prog.id);
+	tv.prog.use();
 
 	let uniT = gl.getUniformLocation(tv.prog.id, 't');
 
-	gl.useProgram(null);
+	tv.prog.unUse();
 
 	scn.push(tv);
 
@@ -122,11 +122,11 @@ document.addEventListener("DOMContentLoaded", async function() {
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-		gl.useProgram(tv.prog.id);
+		tv.prog.use();
 
 		gl.uniform1f(uniT, t);
 
-		gl.useProgram(null);
+		tv.prog.unUse();
 
 		for (let obj of scn) {
 			obj.draw();

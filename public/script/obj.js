@@ -18,7 +18,7 @@ class Obj {
 
 		gl.enableVertexAttribArray(attrLoc);
 
-		gl.useProgram(this.prog.id);
+		this.prog.use();
 
 		this.uniModel = gl.getUniformLocation(this.prog.id, 'model');
 		this.uniView = gl.getUniformLocation(this.prog.id, 'view');
@@ -46,17 +46,17 @@ class Obj {
 		gl.uniformMatrix4fv(this.uniView, gl.FALSE, this.view);
 		gl.uniformMatrix4fv(this.uniProj, gl.FALSE, this.proj);
 
-		gl.useProgram(null);
+		this.prog.use();
 		gl.bindVertexArray(null);
 	}
 
 	draw() {
 		gl.bindVertexArray(this._mesh._vao);
-		gl.useProgram(this.prog.id);
+		this.prog.use();
 
 		gl.drawElements(gl.TRIANGLES, this._mesh._noIdc, gl.UNSIGNED_SHORT, 0);
 
-		gl.useProgram(null);
+		this.prog.unUse();
 		gl.bindVertexArray(null);
 	}
 }

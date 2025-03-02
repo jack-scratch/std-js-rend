@@ -43,4 +43,12 @@ class Prog {
 			return;
 		}
 	}
+
+	use() {
+		gl.useProgram(this.id);
+	}
+
+	unUse() {
+		gl.useProgram(null);
+	}
 }
