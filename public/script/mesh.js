@@ -47,6 +47,7 @@ class Mesh {
 		gl.uniformMatrix4fv(this.uniProj, gl.FALSE, this.proj);
 
 		gl.useProgram(null);
+		gl.bindVertexArray(null);
 	}
 
 	draw() {
