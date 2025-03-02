@@ -6,7 +6,7 @@ class Mesh {
 
 	prog;
 
-	constructor(vtc, idc) {
+	constructor(vtc, idc, nameVtx, nameFrag) {
 		this._noIdc = idc.length;
 
 		this._vbo = gl.createBuffer();
@@ -20,10 +20,10 @@ class Mesh {
 		const shadVtx = gl.createShader(gl.VERTEX_SHADER);
 		const shadFrag = gl.createShader(gl.FRAGMENT_SHADER);
 
-		const shadVtxText = Fs.rd("public/res/shad/obj.vs");
+		const shadVtxText = Fs.rd(`public/res/shad/${nameVtx}.vs`);
 		gl.shaderSource(shadVtx, shadVtxText);
 
-		const shadFragText = Fs.rd("public/res/shad/y.fs");
+		const shadFragText = Fs.rd(`public/res/shad/${nameFrag}.fs`);
 		gl.shaderSource(shadFrag, shadFragText);
 
 		gl.compileShader(shadVtx);
