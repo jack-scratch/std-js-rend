@@ -1,22 +1,7 @@
-class Mesh {
-	_vbo;
-	_ibo;
+class Prog {
+	id;
 
-	_noIdc;
-
-	prog;
-
-	constructor(vtc, idc, nameVtx, nameFrag) {
-		this._noIdc = idc.length;
-
-		this._vbo = gl.createBuffer();
-		gl.bindBuffer(gl.ARRAY_BUFFER, this._vbo);
-		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vtc), gl.STATIC_DRAW);
-
-		this._ibo = gl.createBuffer();
-		gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this._ibo);
-		gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idc), gl.STATIC_DRAW);
-
+	constructor(nameVtx, nameFrag) {
 		const shadVtx = gl.createShader(gl.VERTEX_SHADER);
 		const shadFrag = gl.createShader(gl.FRAGMENT_SHADER);
 
@@ -40,35 +25,58 @@ class Mesh {
 			return;
 		}
 
-		this.prog = gl.createProgram();
+		this.id = gl.createProgram();
 
-		gl.attachShader(this.prog, shadVtx);
-		gl.attachShader(this.prog, shadFrag);
-		gl.linkProgram(this.prog);
-		if (!gl.getProgramParameter(this.prog, gl.LINK_STATUS)) {
-			console.error('ERROR linking program!', gl.getProgramInfoLog(this.prog));
-
-			return;
-		}
-
-		gl.validateProgram(this.prog);
-		if (!gl.getProgramParameter(this.prog, gl.VALIDATE_STATUS)) {
-			console.error('ERROR validating program!', gl.getProgramInfoLog(this.prog));
+		gl.attachShader(this.id, shadVtx);
+		gl.attachShader(this.id, shadFrag);
+		gl.linkProgram(this.id);
+		if (!gl.getProgramParameter(this.id, gl.LINK_STATUS)) {
+			console.error('ERROR linking program!', gl.getProgramInfoLog(this.id));
 
 			return;
 		}
 
-		let attrLoc = gl.getAttribLocation(this.prog, 'pos');
+		gl.validateProgram(this.id);
+		if (!gl.getProgramParameter(this.id, gl.VALIDATE_STATUS)) {
+			console.error('ERROR validating program!', gl.getProgramInfoLog(this.id));
+
+			return;
+		}
+	}
+}
+
+class Mesh {
+	_vbo;
+	_ibo;
+
+	_noIdc;
+
+	prog;
+
+	constructor(vtc, idc, nameVtx, nameFrag) {
+		this._noIdc = idc.length;
+
+		this._vbo = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, this._vbo);
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vtc), gl.STATIC_DRAW);
+
+		this._ibo = gl.createBuffer();
+		gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this._ibo);
+		gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idc), gl.STATIC_DRAW);
+
+		this.prog = new Prog(nameVtx, nameFrag);
+
+		let attrLoc = gl.getAttribLocation(this.prog.id, 'pos');
 
 		gl.vertexAttribPointer(attrLoc, 3, gl.FLOAT, gl.FALSE, 3 * Float32Array.BYTES_PER_ELEMENT, 0);
 
 		gl.enableVertexAttribArray(attrLoc);
 
-		gl.useProgram(this.prog);
+		gl.useProgram(this.prog.id);
 
-		this.uniModel = gl.getUniformLocation(this.prog, 'world');
-		this.uniView = gl.getUniformLocation(this.prog, 'view');
-		this.uniProj = gl.getUniformLocation(this.prog, 'proj');
+		this.uniModel = gl.getUniformLocation(this.prog.id, 'world');
+		this.uniView = gl.getUniformLocation(this.prog.id, 'view');
+		this.uniProj = gl.getUniformLocation(this.prog.id, 'proj');
 
 		this.model = new Float32Array(16);
 		this.view = new Float32Array(16);
@@ -84,7 +92,7 @@ class Mesh {
 	}
 
 	draw() {
-		gl.useProgram(this.prog);
+		gl.useProgram(this.prog.id);
 
 		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 
