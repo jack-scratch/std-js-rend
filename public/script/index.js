@@ -22,7 +22,7 @@ const shadFragText = [
 '',
 'void main()',
 '{',
-'  gl_FragColor = vec4(_pos, 1.0);',
+'  gl_FragColor = vec4(vec3(0.0, 0.0, _pos.y), 1.0);',
 '}'
 ].join('\n');
 
