@@ -2,10 +2,12 @@ class Mesh {
 	_vbo;
 	_ibo;
 
+	_noIdc;
+
 	prog;
 
 	constructor(vtc, idc) {
-		this.idc = idc;
+		this._noIdc = idc.length;
 
 		this._vbo = gl.createBuffer();
 		gl.bindBuffer(gl.ARRAY_BUFFER, this._vbo);
@@ -83,6 +85,6 @@ class Mesh {
 
 		gl.uniformMatrix4fv(this.uniModel, gl.FALSE, this.model);
 
-		gl.drawElements(gl.TRIANGLES, this.idc.length, gl.UNSIGNED_SHORT, 0);
+		gl.drawElements(gl.TRIANGLES, this._noIdc, gl.UNSIGNED_SHORT, 0);
 	}
 }
