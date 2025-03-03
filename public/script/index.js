@@ -28,7 +28,16 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, 0.0, 5.0
 	];
 
-	scn.push(new Obj(vtcRug, idcPlane, "obj", "stripe"));
+	let rug = new Obj(vtcRug, idcPlane, "obj", "stripe");
+
+	rug.prog.use();
+
+	let uniFreq = gl.getUniformLocation(rug.prog.id, 'freq');
+	gl.uniform1f(uniFreq, 3);
+
+	rug.prog.unUse();
+
+	scn.push(rug);
 
 	const vtcWall = [
 		1.0, 0.0, -5.0,
