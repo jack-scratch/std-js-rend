@@ -97,6 +97,6 @@ class Shelf extends Obj {
 			depth, -0.1, -1.0
 		];
 
-		super(vtc, idcCube, "obj", "pulse", loc, rot);
+		super(vtc, idcCube, "obj", "y", loc, rot);
 	}
 }
