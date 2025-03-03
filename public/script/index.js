@@ -1,3 +1,5 @@
+var t = 0;
+
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
 
@@ -93,7 +95,6 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	scn.push(shelf);
 
-	let t = 0;
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
