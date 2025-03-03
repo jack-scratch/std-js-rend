@@ -58,40 +58,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 	scn.push(tv);
 
 	const shelfDepth = 0.4;
-
-	const vtcShelf = [
-		-shelfDepth, 0.1, -1.0,
-		-shelfDepth, 0.1, 1.0,
-		shelfDepth, 0.1, 1.0,
-		shelfDepth, 0.1, -1.0,
-
-		-shelfDepth, 0.1, 1.0,
-		-shelfDepth, -0.1, 1.0,
-		-shelfDepth, -0.1, -1.0,
-		-shelfDepth, 0.1, -1.0,
-
-		shelfDepth, 0.1, 1.0,
-		shelfDepth, -0.1, 1.0,
-		shelfDepth, -0.1, -1.0,
-		shelfDepth, 0.1, -1.0,
-
-		shelfDepth, 0.1, 1.0,
-		shelfDepth, -0.1, 1.0,
-		-shelfDepth, -0.1, 1.0,
-		-shelfDepth, 0.1, 1.0,
-
-		shelfDepth, 0.1, -1.0,
-		shelfDepth, -0.1, -1.0,
-		-shelfDepth, -0.1, -1.0,
-		-shelfDepth, 0.1, -1.0,
-
-		-shelfDepth, -0.1, -1.0,
-		-shelfDepth, -0.1, 1.0,
-		shelfDepth, -0.1, 1.0,
-		shelfDepth, -0.1, -1.0
-	];
-
-	let shelf = new Obj(vtcShelf, idcCube, "obj", "pulse", [1.0 - shelfDepth, 3.0, 2.0]);
+	let shelf = new Shelf(3.0, [1.0 - shelfDepth, 3.0, 2.0]);
 
 	scn.push(shelf);
 

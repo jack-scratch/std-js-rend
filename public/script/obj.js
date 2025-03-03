@@ -60,3 +60,43 @@ class Obj {
 		gl.bindVertexArray(null);
 	}
 }
+
+class Shelf extends Obj {
+	constructor(ln, loc = [0.0, 0.0, 0.0], rot = [0.0, 0.0, 0.0]) {
+		const depth = 0.4;
+
+		const vtc = [
+			-depth, 0.1, -1.0,
+			-depth, 0.1, 1.0,
+			depth, 0.1, 1.0,
+			depth, 0.1, -1.0,
+
+			-depth, 0.1, 1.0,
+			-depth, -0.1, 1.0,
+			-depth, -0.1, -1.0,
+			-depth, 0.1, -1.0,
+
+			depth, 0.1, 1.0,
+			depth, -0.1, 1.0,
+			depth, -0.1, -1.0,
+			depth, 0.1, -1.0,
+
+			depth, 0.1, 1.0,
+			depth, -0.1, 1.0,
+			-depth, -0.1, 1.0,
+			-depth, 0.1, 1.0,
+
+			depth, 0.1, -1.0,
+			depth, -0.1, -1.0,
+			-depth, -0.1, -1.0,
+			-depth, 0.1, -1.0,
+
+			-depth, -0.1, -1.0,
+			-depth, -0.1, 1.0,
+			depth, -0.1, 1.0,
+			depth, -0.1, -1.0
+		];
+
+		super(vtc, idcCube, "obj", "pulse", loc, rot);
+	}
+}
