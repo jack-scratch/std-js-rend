@@ -100,3 +100,16 @@ class Shelf extends Obj {
 		super(vtc, idcCube, "obj", "y", loc, rot);
 	}
 }
+
+class Rug extends Obj {
+	constructor(ln, nameFrag, loc = [0.0, 0.0], rot = [0.0, 0.0]) {
+		const vtc = [
+			-1.0, 0.0, -ln,
+			-1.0, 0.0, ln,
+			1.0, 0.0, -ln,
+			1.0, 0.0, ln
+		];
+
+		super(vtc, idcPlane, "obj", nameFrag, [loc[0], 0.0, loc[1]], [rot[0], 0.0, rot[1]]);
+	}
+}

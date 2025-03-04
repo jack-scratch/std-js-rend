@@ -21,14 +21,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let scn = [];
 
-	const vtcRug = [
-		-1.0, 0.0, -5.0,
-		-1.0, 0.0, 5.0,
-		1.0, 0.0, -5.0,
-		1.0, 0.0, 5.0
-	];
-
-	let rug = new Obj(vtcRug, idcPlane, "obj", "stripe");
+	let rug = new Rug(5.0, "stripe");
 
 	rug.prog.use();
 
