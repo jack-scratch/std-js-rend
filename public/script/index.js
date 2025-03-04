@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	let scn = [];
 
-	let rug = new Rug(5.0, "stripe");
+	let rug = new Rug(5.0, "stripe", [-0.2, 0.0]);
 
 	rug.prog.use();
 
