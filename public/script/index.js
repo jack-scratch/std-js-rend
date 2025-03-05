@@ -1,5 +1,6 @@
 var t = 0;
 
+var scn = [];
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
 
@@ -18,8 +19,6 @@ document.addEventListener("DOMContentLoaded", async function() {
 	gl.enable(gl.CULL_FACE);
 	gl.frontFace(gl.CCW);
 	gl.cullFace(gl.BACK);
-
-	let scn = [];
 
 	let rug = new Rug(5.0, "stripe", [-0.2, 0.0]);
 
