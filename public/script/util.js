@@ -1,3 +1,9 @@
+class Layout {
+	static center(val) {
+		return val / 2;
+	}
+}
+
 class Fs {
 	static resPath = "/public/res";
 	static objPath = this.resPath + "/obj";

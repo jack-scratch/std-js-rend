@@ -163,10 +163,10 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	scn.push(new Obj(vtcTable, idcCube, "obj", "y", [0.0, 1.0, 1.0]));
 
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - ((0.1 * 2) / 2)), 0.0, 1.0 + -[4.0 - ((0.1 * 2) / 2)]]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - ((0.1 * 2) / 2)), 0.0, 1.0 + 4.0 - ((0.1 * 2) / 2)]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - ((0.1 * 2) / 2), 0.0, 1.0 + -(4.0 - ((0.1 * 2) / 2))]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - ((0.1 * 2) / 2), 0.0, 1.0 + (4.0 - ((0.1 * 2) / 2))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(4.0 - (Layout.center(0.1 * 2)))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (4.0 - (Layout.center(0.1 * 2)))]));
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
