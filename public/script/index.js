@@ -31,24 +31,20 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	scn.push(rug);
 
-	const vtcWall = [
+	scn.push(new Obj([
 		1.0, 0.0, -5.0,
 		1.0, 0.0, 5.0,
 		1.0, 5.0, -5.0,
 		1.0, 5.0, 5.0
-	];
-
-	scn.push(new Obj(vtcWall, idcPlane, "obj", "y"));
+	], idcPlane, "obj", "y"));
 
 	const scale = 4;
-	const vtcTv = [
+	let tv = new Obj([
 		0.0, 0.0 / scale, -10.8 / scale,
 		0.0, 0.0 / scale, 10.8 / scale,
 		0.0, 7.2 / scale, -10.8 / scale,
 		0.0, 7.2 / scale, 10.8 / scale
-	];
-
-	let tv = new Obj(vtcTv, idcPlane, "obj", "pulse", [0.2, 2, -2]);
+	], idcPlane, "obj", "pulse", [0.2, 2, -2]);
 
 	tv.prog.use();
 
@@ -63,7 +59,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	scn.push(shelf);
 
-	const vtcLight = [
+	scn.push(new Obj([
 		-0.1, 0.2, -0.4,
 		-0.1, 0.2, 0.4,
 		0.1, 0.2, 0.4,
@@ -93,41 +89,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		-0.1, -0.2, 0.4,
 		0.1, -0.2, 0.4,
 		0.1, -0.2, -0.4
-	];
-
-	scn.push(new Obj(vtcLight, idcCube, "obj", "y", [0.1, 4.0, 3.0]));
-
-	const vtcTable = [
-		-1.0, 0.2, -4.0,
-		-1.0, 0.2, 4.0,
-		1.0, 0.2, 4.0,
-		1.0, 0.2, -4.0,
-
-		-1.0, 0.2, 4.0,
-		-1.0, -0.2, 4.0,
-		-1.0, -0.2, -4.0,
-		-1.0, 0.2, -4.0,
-
-		1.0, 0.2, 4.0,
-		1.0, -0.2, 4.0,
-		1.0, -0.2, -4.0,
-		1.0, 0.2, -4.0,
-
-		1.0, 0.2, 4.0,
-		1.0, -0.2, 4.0,
-		-1.0, -0.2, 4.0,
-		-1.0, 0.2, 4.0,
-
-		1.0, 0.2, -4.0,
-		1.0, -0.2, -4.0,
-		-1.0, -0.2, -4.0,
-		-1.0, 0.2, -4.0,
-
-		-1.0, -0.2, -4.0,
-		-1.0, -0.2, 4.0,
-		1.0, -0.2, 4.0,
-		1.0, -0.2, -4.0
-	];
+	], idcCube, "obj", "y", [0.1, 4.0, 3.0]));
 
 	const vtcLeg = [
 		-0.1, 1.0, -0.1,
@@ -161,7 +123,37 @@ document.addEventListener("DOMContentLoaded", async function() {
 		0.1, 0.0, -0.1
 	];
 
-	scn.push(new Obj(vtcTable, idcCube, "obj", "y", [0.0, 1.0, 1.0]));
+	scn.push(new Obj([
+		-1.0, 0.2, -4.0,
+		-1.0, 0.2, 4.0,
+		1.0, 0.2, 4.0,
+		1.0, 0.2, -4.0,
+
+		-1.0, 0.2, 4.0,
+		-1.0, -0.2, 4.0,
+		-1.0, -0.2, -4.0,
+		-1.0, 0.2, -4.0,
+
+		1.0, 0.2, 4.0,
+		1.0, -0.2, 4.0,
+		1.0, -0.2, -4.0,
+		1.0, 0.2, -4.0,
+
+		1.0, 0.2, 4.0,
+		1.0, -0.2, 4.0,
+		-1.0, -0.2, 4.0,
+		-1.0, 0.2, 4.0,
+
+		1.0, 0.2, -4.0,
+		1.0, -0.2, -4.0,
+		-1.0, -0.2, -4.0,
+		-1.0, 0.2, -4.0,
+
+		-1.0, -0.2, -4.0,
+		-1.0, -0.2, 4.0,
+		1.0, -0.2, 4.0,
+		1.0, -0.2, -4.0
+	], idcCube, "obj", "y", [0.0, 1.0, 1.0]));
 
 	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
 	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
