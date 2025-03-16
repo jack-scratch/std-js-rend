@@ -1,5 +1,7 @@
 var t = 0;
 
+var camScale = 5;
+
 var scn = [];
 document.addEventListener("DOMContentLoaded", async function() {
 	window.canvas = document.getElementById('disp');
