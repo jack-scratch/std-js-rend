@@ -46,7 +46,7 @@ class Obj {
 		gl.uniformMatrix4fv(this.uniView, gl.FALSE, this.view);
 		gl.uniformMatrix4fv(this.uniProj, gl.FALSE, this.proj);
 
-		this.prog.use();
+		this.prog.unUse();
 		gl.bindVertexArray(null);
 	}
 
