@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 	gl.frontFace(gl.CCW);
 	gl.cullFace(gl.BACK);
 
-	let rug = new Rug(5.0, "stripe", [-0.2, 0.0]);
+	let rug = new Rug(5.0, "stripe", [-(4.0 + 0.2), 0.0]);
 
 	rug.prog.use();
 
@@ -153,12 +153,12 @@ document.addEventListener("DOMContentLoaded", async function() {
 		-1.0, -0.2, 4.0,
 		1.0, -0.2, 4.0,
 		1.0, -0.2, -4.0
-	], idcCube, "obj", "y", [0.0, 1.0, 1.0]));
+	], idcCube, "obj", "y", [-2.0, 1.0, 1.0]));
 
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-(1.0 - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(4.0 - (Layout.center(0.1 * 2)))]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (4.0 - (Layout.center(0.1 * 2)))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(4.0 - (Layout.center(0.1 * 2)))]));
+	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (4.0 - (Layout.center(0.1 * 2)))]));
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
