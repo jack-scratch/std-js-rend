@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", async function() {
 	gl.frontFace(gl.CCW);
 	gl.cullFace(gl.BACK);
 
+	let lvng_room = [];
+
 	let rug = new Rug(5.0, "stripe", [-(4.0 + 0.2), 0.0]);
 
 	rug.prog.use();
@@ -31,9 +33,9 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	rug.prog.unUse();
 
-	scn.push(rug);
+	lvng_room.push(rug);
 
-	scn.push(new Obj([
+	lvng_room.push(new Obj([
 		1.0, 0.0, -5.0,
 		1.0, 0.0, 5.0,
 		1.0, 5.0, -5.0,
@@ -54,14 +56,14 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 	tv.prog.unUse();
 
-	scn.push(tv);
+	lvng_room.push(tv);
 
 	const shelfDepth = 0.4;
 	let shelf = new Shelf(3.0, [1.0 - shelfDepth, 3.0, 2.0]);
 
-	scn.push(shelf);
+	lvng_room.push(shelf);
 
-	scn.push(new Obj([
+	lvng_room.push(new Obj([
 		-0.1, 0.2, -0.4,
 		-0.1, 0.2, 0.4,
 		0.1, 0.2, 0.4,
@@ -125,7 +127,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		0.1, 0.0, -0.1
 	];
 
-	scn.push(new Obj([
+	lvng_room.push(new Obj([
 		-1.0, 0.2, -4.0,
 		-1.0, 0.2, 4.0,
 		1.0, 0.2, 4.0,
@@ -157,10 +159,81 @@ document.addEventListener("DOMContentLoaded", async function() {
 		1.0, -0.2, -4.0
 	], idcCube, "obj", "y", [-2.0, 1.0, 1.0]));
 
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(4.0 - (Layout.center(0.1 * 2)))]));
-	scn.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (4.0 - (Layout.center(0.1 * 2)))]));
+	lvng_room.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + -[4.0 - (Layout.center(0.1 * 2))]]));
+	lvng_room.push(new Obj(vtcLeg, idcCube, "obj", "y", [-((1.0 + 2.0) - (Layout.center(0.1 * 2))), 0.0, 1.0 + 4.0 - (Layout.center(0.1 * 2))]));
+	lvng_room.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(4.0 - (Layout.center(0.1 * 2)))]));
+	lvng_room.push(new Obj(vtcLeg, idcCube, "obj", "y", [-1.0 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (4.0 - (Layout.center(0.1 * 2)))]));
+
+	scn = lvng_room;
+
+	let bed_room = [];
+
+	bed_room.push(new Obj([
+		-1.0, 0.2, -2.0,
+		-1.0, 0.2, 2.0,
+		1.0, 0.2, 2.0,
+		1.0, 0.2, -2.0,
+
+		-1.0, 0.2, 2.0,
+		-1.0, -0.2, 2.0,
+		-1.0, -0.2, -2.0,
+		-1.0, 0.2, -2.0,
+
+		1.0, 0.2, 2.0,
+		1.0, -0.2, 2.0,
+		1.0, -0.2, -2.0,
+		1.0, 0.2, -2.0,
+
+		1.0, 0.2, 2.0,
+		1.0, -0.2, 2.0,
+		-1.0, -0.2, 2.0,
+		-1.0, 0.2, 2.0,
+
+		1.0, 0.2, -2.0,
+		1.0, -0.2, -2.0,
+		-1.0, -0.2, -2.0,
+		-1.0, 0.2, -2.0,
+
+		-1.0, -0.2, -2.0,
+		-1.0, -0.2, 2.0,
+		1.0, -0.2, 2.0,
+		1.0, -0.2, -2.0
+	], idcCube, "obj", "y", [-2.0, 2.0, 1.0]));
+
+	const vtcLegDesk = [
+		-0.1, 2.0, -0.1,
+		-0.1, 2.0, 0.1,
+		0.1, 2.0, 0.1,
+		0.1, 2.0, -0.1,
+
+		-0.1, 2.0, 0.1,
+		-0.1, 0.0, 0.1,
+		-0.1, 0.0, -0.1,
+		-0.1, 2.0, -0.1,
+
+		0.1, 2.0, 0.1,
+		0.1, 0.0, 0.1,
+		0.1, 0.0, -0.1,
+		0.1, 2.0, -0.1,
+
+		0.1, 2.0, 0.1,
+		0.1, 0.0, 0.1,
+		-0.1, 0.0, 0.1,
+		-0.1, 2.0, 0.1,
+
+		0.1, 2.0, -0.1,
+		0.1, 0.0, -0.1,
+		-0.1, 0.0, -0.1,
+		-0.1, 2.0, -0.1,
+
+		-0.1, 0.0, -0.1,
+		-0.1, 0.0, 0.1,
+		0.1, 0.0, 0.1,
+		0.1, 0.0, -0.1
+	];
+
+	bed_room.push(new Obj(vtcLegDesk, idcCube, "obj", "y", [-1.5 - (Layout.center(0.1 * 2)), 0.0, 1.0 + -(2.0 - (Layout.center(0.1 * 2)))]));
+	bed_room.push(new Obj(vtcLegDesk, idcCube, "obj", "y", [-1.5 - (Layout.center(0.1 * 2)), 0.0, 1.0 + (2.0 - (Layout.center(0.1 * 2)))]));
 
 	let draw = () => {
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -171,7 +244,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 		tv.prog.unUse();
 
-		for (let obj of scn) {
+		for (let obj of bed_room) {
 			obj.draw();
 		}
 
